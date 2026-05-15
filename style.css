@@ -1,0 +1,301 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    --cor-principal:#f4bc14;
+    --cor-texto:#3c3c3c;
+    --cor-fundo:#ededed;
+    --cor-secundaria:rgb(93, 167, 216);
+}
+
+html{
+    scroll-behavior: smooth;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+}
+
+a{
+    text-decoration: none;
+}
+
+header{
+    width: 100%;
+    padding: 15px 5%;
+    background-color: var(--cor-principal);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo a{
+    color: var(--cor-texto);
+}
+
+.logo h1{
+    font-size: 2em;
+}
+
+.menu{
+    display: flex;
+    gap: 40px;
+}
+
+.menu a{
+    color: var(--cor-texto);
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu a:hover{
+    transform: scale(1.1);
+    text-decoration: underline;
+}
+
+#destaque{
+    min-height: 90vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 5%;
+    gap: 50px;
+}
+
+.col-destaque{
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.img-destaque{
+    width: 100%;
+    max-width: 500px;
+}
+
+.logo-destaque{
+    width: 180px;
+}
+
+.col-destaque h1{
+    font-size: 3.5em;
+    color: var(--cor-principal);
+    margin-top: 20px;
+}
+
+.col-destaque p{
+    font-size: 1.4em;
+    margin-top: 20px;
+    text-align: center;
+    line-height: 40px;
+}
+
+#sobre{
+    min-height: 100vh;
+    background-color: var(--cor-secundaria);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 50px 5%;
+    gap: 50px;
+}
+
+.col-sobre{
+    width: 50%;
+}
+
+.col-sobre h1{
+    font-size: 3em;
+    color: var(--cor-principal);
+    margin-bottom: 40px;
+}
+
+.col-sobre p{
+    font-size: 1.3em;
+    line-height: 45px;
+    color: white;
+    text-align: justify;
+}
+
+.img-sobre{
+    width: 100%;
+    border-radius: 20px;
+    border: 5px solid var(--cor-principal);
+    box-shadow: 5px 5px 20px rgba(0,0,0,0.3);
+}
+
+#caes,
+#gatos{
+    min-height: 100vh;
+    padding: 60px 5%;
+}
+
+#caes{
+    background-image: url("./IMG/patinhas.png");
+    background-size: 350px;
+    background-repeat: repeat;
+    background-position: center;
+}
+
+#gatos{
+    background-color: #dff4ff;
+}
+
+#caes h2,
+#gatos h2{
+    text-align: center;
+    font-size: 3.5em;
+    margin-bottom: 50px;
+    color: #3b2d1f;
+    font-weight: bold;
+}
+
+.card-container{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 35px;
+    justify-items: center;
+}
+
+.card{
+    width: 260px;
+    background-color: #f5f5f5;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 2px solid var(--cor-principal);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s;
+}
+
+.card:hover{
+    transform: translateY(-10px);
+}
+
+.card figure{
+    width: 100%;
+    height: 250px;
+}
+
+.card figure img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card h3{
+    text-align: center;
+    font-size: 2em;
+    color: var(--cor-principal);
+    margin: 15px 0;
+    font-weight: bold;
+}
+
+.card p{
+    padding: 5px 15px;
+    font-size: 1.1em;
+    line-height: 35px;
+}
+
+.card p:last-child{
+    padding-bottom: 20px;
+}
+
+footer{
+    background-color: var(--cor-principal);
+    padding: 30px;
+    text-align: center;
+}
+
+footer p{
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+@media(max-width:1200px){
+
+    .card-container{
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+}
+
+@media(max-width:900px){
+
+    header{
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    #destaque,
+    #sobre{
+        flex-direction: column;
+    }
+
+    .col-destaque,
+    .col-sobre{
+        width: 100%;
+    }
+
+    .col-destaque h1{
+        font-size: 2.5em;
+    }
+
+    .col-sobre h1{
+        font-size: 2.5em;
+        text-align: center;
+    }
+
+    .col-sobre p{
+        text-align: center;
+        line-height: 35px;
+    }
+
+    .card-container{
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .menu{
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .col-destaque h1{
+        font-size: 2em;
+    }
+
+    .col-destaque p{
+        font-size: 1.1em;
+        line-height: 30px;
+    }
+
+    #caes h2,
+    #gatos h2{
+        font-size: 2.2em;
+    }
+
+    .card-container{
+        grid-template-columns: 1fr;
+    }
+
+    .card{
+        width: 100%;
+        max-width: 320px;
+    }
+
+}
